@@ -65,9 +65,15 @@ jobs:
 
       - name: Build and push image
         run: |
+          IMAGE="$(docker buildx bake --print "$TARGET" | jq -r --arg t "$TARGET" '.target[$t].tags[0] | sub(":[^:/]+$"; "")')"
+          TAG="b$(date -u +%Y%m%d%H%M%S)"
+
           docker buildx bake \
             --push \
             --provenance=true \
-            --set="*.cache-from=type=gha,scope=${{ matrix.target }}" \
-            --set="*.cache-to=type=gha,mode=max,scope=${{ matrix.target }}" \
-            "${{ matrix.target }}"
+            --set="*.cache-from=type=gha,scope=${TARGET}" \
+            --set="*.cache-to=type=gha,mode=max,scope=${TARGET}" \
+            --set="${TARGET}.tags+=${IMAGE}:${TAG}" \
+            "$TARGET"
+        env:
+          TARGET: ${{ matrix.target }}

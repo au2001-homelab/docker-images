@@ -1,6 +1,14 @@
 version: "3"
 
 services:
+  coder-workspace:
+    image: ghcr.io/au2001-homelab/coder-workspace:latest
+    build:
+      context: ./coder-workspace
+      x-bake:
+        platforms:
+        - linux/amd64
+
   container-disk-debian12-cloud:
     image: ghcr.io/au2001-homelab/container-disk-debian12-cloud:latest
     build:
