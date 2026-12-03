@@ -1,5 +1,5 @@
 FROM golang:1.27.4 AS go
-FROM hashicorp/terraform:1.15.9 AS terraform
+FROM hashicorp/terraform:1.17.2 AS terraform
 FROM postgres:19.0 AS postgres
 
 # postgresql-client binaries + libpq (missing in base Ubuntu)
