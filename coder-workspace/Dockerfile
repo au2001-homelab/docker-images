@@ -1,5 +1,5 @@
 FROM golang:1.27.4 AS go
-FROM hashicorp/terraform:1.15.9 AS terraform
+FROM hashicorp/terraform:1.17.3 AS terraform
 FROM postgres:19.0 AS postgres
 
 # postgresql-client binaries + libpq (missing in base Ubuntu)
@@ -11,7 +11,7 @@ RUN set -eux; \
       pg_recvlogical pg_restore pg_verifybackup psql reindexdb vacuumdb /out/bin/; \
     cp -L /usr/lib/*/libpq.so.5 /out/lib/
 
-FROM codercom/enterprise-base:ubuntu-20261130
+FROM codercom/enterprise-base:ubuntu-20261207
 
 USER root
 
